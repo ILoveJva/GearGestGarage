@@ -2,6 +2,7 @@ package view;
 
 import br.com.oficina.atendimento.CatalogoServicoEntity;
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.Orcamento;
 import model.Veiculo;
 
@@ -16,12 +17,19 @@ import java.util.List;
  * veículo e oficina. Expandido mostra serviços, peças, subtotais e — se pendente —
  * os botões Reprovar / Aprovar. Lista orçamentos de qualquer oficina.
  */
-public class V_ClienteOrcamentos extends JPanel {
+public class V_ClienteOrcamentos extends JPanel implements PaginaCacheavel {
 
     private final OficinaController controller;
     private final Map<Long, Veiculo> veiculos = new HashMap<>();
     private final Set<Long> abertos = new HashSet<>();
     private JPanel pnlLista;
+
+    /** Recarrega os dados ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        veiculos.clear();
+        for (Veiculo v : controller.listarMeusVeiculos()) veiculos.put(v.getIdVeiculo(), v);
+        atualizarLista();
+    }
 
     public V_ClienteOrcamentos(OficinaController controller) {
         this.controller = controller;

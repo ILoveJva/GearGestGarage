@@ -124,7 +124,10 @@ public class V_Estoque extends JPanel {
 
         BotaoAcao btn_Voltar = new BotaoAcao("← Voltar", COR_VOLTAR, COR_VOLTAR_CLARA, COR_VOLTAR_ESCURA);
         btn_Voltar.setPreferredSize(new Dimension(120, 38));
-        btn_Voltar.addActionListener(e -> navegar(new V_PaginaInicial(controller)));
+        btn_Voltar.addActionListener(e -> {
+            Window w = SwingUtilities.getWindowAncestor(this);
+            if (w instanceof V_Main) ((V_Main) w).usarCachePaginaInicial();
+        });
         JPanel pnl_Voltar = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         pnl_Voltar.setOpaque(false);
         pnl_Voltar.setAlignmentX(Component.LEFT_ALIGNMENT);

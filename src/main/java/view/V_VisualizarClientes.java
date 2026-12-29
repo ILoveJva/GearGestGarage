@@ -1,6 +1,7 @@
 package view;
 
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.Cliente;
 
 import javax.swing.*;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
  * Painel de Conteúdo para a Listagem de Clientes.
  * Segue o padrão de design modular, utilizando o Pnl_SelecaoCliente no centro.
  */
-public class V_VisualizarClientes extends JPanel {
+public class V_VisualizarClientes extends JPanel implements PaginaCacheavel {
 
     // =========================================================================
     // PALETA E MEDIDAS — mexa só aqui para alterar tudo de uma vez
@@ -85,6 +86,11 @@ public class V_VisualizarClientes extends JPanel {
     /**
      * Construtor recebe o Controller unificado do sistema.
      */
+    /** Recarrega os dados ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        carregarDadosClientes();
+    }
+
     public V_VisualizarClientes(OficinaController controller) {
         this.controller = controller;
 

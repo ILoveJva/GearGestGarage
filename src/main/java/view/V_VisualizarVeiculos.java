@@ -1,6 +1,7 @@
 package view;
 
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.Veiculo;
 import view.design.ScrollBar;
 
@@ -19,7 +20,7 @@ import java.util.function.Consumer;
  * Painel de Conteudo para a Listagem de Veiculos.
  * Suporte a duplo clique para abrir os detalhes do veiculo.
  */
-public class V_VisualizarVeiculos extends JPanel {
+public class V_VisualizarVeiculos extends JPanel implements PaginaCacheavel {
 
     // =========================================================================
     // PALETA E MEDIDAS — mesma linguagem visual de V_VisualizarServicos e
@@ -68,6 +69,11 @@ public class V_VisualizarVeiculos extends JPanel {
     private JScrollPane scp_ScrollVeiculos;
 
     private OficinaController controller;
+
+    /** Recarrega os dados ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        carregarDadosVeiculos();
+    }
 
     public V_VisualizarVeiculos(OficinaController controller) {
         this.controller = controller;

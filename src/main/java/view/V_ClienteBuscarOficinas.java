@@ -1,6 +1,7 @@
 package view;
 
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.Oficina;
 
 import javax.swing.*;
@@ -15,11 +16,16 @@ import java.util.List;
  * resultado em destaque (com "Solicitar Revisão") e "Outros resultados" abaixo — no
  * desktop em duas colunas. Busca por nome ou endereço em todas as oficinas do sistema.
  */
-public class V_ClienteBuscarOficinas extends JPanel {
+public class V_ClienteBuscarOficinas extends JPanel implements PaginaCacheavel {
 
     private final OficinaController controller;
     private JTextField txtBusca;
     private JPanel pnlResultados;
+
+    /** Recarrega os dados ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        atualizarResultados();
+    }
 
     public V_ClienteBuscarOficinas(OficinaController controller) {
         this.controller = controller;

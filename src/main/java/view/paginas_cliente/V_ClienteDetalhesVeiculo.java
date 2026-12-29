@@ -6,6 +6,7 @@ import model.Veiculo;
 import view.DialogoAlerta;
 import view.EstiloCliente;
 import view.ImagemUtil;
+import view.design.JFileChooserPadrao;
 
 import javax.swing.*;
 import java.awt.*;
@@ -204,9 +205,9 @@ public class V_ClienteDetalhesVeiculo extends JPanel {
     }
 
     private void trocarFoto() {
-        JFileChooser chooser = new JFileChooser();
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Imagens (jpg, png, gif, bmp)", "jpg", "jpeg", "png", "gif", "bmp"));
+        JFileChooserPadrao chooser = new JFileChooserPadrao("Imagens (jpg, png, gif, bmp)",
+            "jpg", "jpeg", "png", "gif", "bmp");
+        chooser.setDialogTitle("Selecionar foto do veículo");
         if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
 
         File arquivo = chooser.getSelectedFile();

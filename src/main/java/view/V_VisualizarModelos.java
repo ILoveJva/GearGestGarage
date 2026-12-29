@@ -1,6 +1,7 @@
 package view;
 
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.Modelo;
 import model.Montadora;
 import view.design.BuscaUtil;
@@ -23,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
 
-public class V_VisualizarModelos extends JPanel {
+public class V_VisualizarModelos extends JPanel implements PaginaCacheavel {
 
     // =========================================================================
     // PALETA E MEDIDAS — mexa só aqui para alterar tudo de uma vez
@@ -84,6 +85,14 @@ public class V_VisualizarModelos extends JPanel {
 
     /** Todas as linhas carregadas (sem filtro), na ordem das colunas do modelo. */
     private final List<Object[]> todasLinhas = new ArrayList<>();
+
+    /** Reconstrói o conteúdo ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        removeAll();
+        construir();
+        revalidate();
+        repaint();
+    }
 
     public V_VisualizarModelos(OficinaController controller) {
         this.controller = controller;
@@ -167,7 +176,7 @@ public class V_VisualizarModelos extends JPanel {
         btn_Voltar.setPreferredSize(new Dimension(LARGURA_BOTAO, ALTURA_BOTAO));
         btn_Voltar.addActionListener(e -> {
             Window w = SwingUtilities.getWindowAncestor(this);
-            if (w instanceof V_Main) ((V_Main) w).atualizarConteudo(new V_PaginaInicial(controller));
+            if (w instanceof V_Main) ((V_Main) w).usarCachePaginaInicial();
         });
 
         JPanel rodape = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 4));

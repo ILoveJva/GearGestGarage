@@ -1,6 +1,7 @@
 package view.paginas;
 
 import controller.OficinaController;
+import model.Oficina;
 import view.design.ScrollBar;
 import view.*;
 import view.design.Botao;
@@ -176,10 +177,20 @@ public class V_PaginaInicial extends JPanel {
      * Preenche os dados dinâmicos da oficina obtidos através do controller.
      */
     private void preencherDadosDinamicos() {
-        if (controller != null && controller.getOficina() != null) {
-            lbl_NomeGaragem.setText(controller.getOficina().getNome());
-            lbl_CnpjGaragem.setText("CNPJ: " + controller.getOficina().getCnpj());
-            lbl_Especialidade.setText("Especialidade: " + controller.getOficina().getDescricao());
+        atualizarDadosDaOficina(controller != null ? controller.getOficina() : null);
+    }
+
+    /**
+     * Atualiza os dados da oficina no painel (nome, CNPJ, especialidade).
+     * Público para permitir a atualização do cache pelo V_Main ao voltar à home.
+     *
+     * @param oficina Objeto da oficina contendo os dados atualizados.
+     */
+    public void atualizarDadosDaOficina(Oficina oficina) {
+        if (oficina != null) {
+            lbl_NomeGaragem.setText(oficina.getNome());
+            lbl_CnpjGaragem.setText("CNPJ: " + oficina.getCnpj());
+            lbl_Especialidade.setText("Especialidade: " + oficina.getDescricao());
         } else {
             lbl_NomeGaragem.setText("Oficina Desconectada");
         }

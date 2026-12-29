@@ -2,6 +2,7 @@ package view;
 
 import br.com.oficina.atendimento.CatalogoServicoEntity;
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import view.design.ScrollBar;
 import view.paginas.V_PaginaInicial;
 
@@ -24,7 +25,7 @@ import java.util.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class V_VisualizarCatalogoServicos extends JPanel {
+public class V_VisualizarCatalogoServicos extends JPanel implements PaginaCacheavel {
 
     // Botão "Voltar" — mesmo padrão da tela de Montadoras
     private static final Color COR_VOLTAR         = Color.decode("#6C757D");
@@ -51,6 +52,11 @@ public class V_VisualizarCatalogoServicos extends JPanel {
             null, "MOTOR", "TRANSMISSAO", "DIRECAO",
             "SUSPENSAO", "FREIOS", "ARREFECIMENTO", "ELETRICA", "ALIMENTACAO", "OUTROS"
     };
+
+    /** Recarrega os dados ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        carregar();
+    }
 
     public V_VisualizarCatalogoServicos(OficinaController controller) {
         this.controller = controller;
@@ -127,7 +133,7 @@ public class V_VisualizarCatalogoServicos extends JPanel {
         btn_Voltar.setPreferredSize(new Dimension(LARGURA_BOTAO, ALTURA_BOTAO));
         btn_Voltar.addActionListener(e -> {
             Window w = SwingUtilities.getWindowAncestor(this);
-            if (w instanceof V_Main) ((V_Main) w).atualizarConteudo(new V_PaginaInicial(controller));
+            if (w instanceof V_Main) ((V_Main) w).usarCachePaginaInicial();
         });
 
         JPanel rodape = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 4));

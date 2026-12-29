@@ -142,7 +142,10 @@ public class V_VisualizarPecas extends JPanel {
         // vidro cinza (BotaoAcao), 130x40, alinhado à esquerda do rodapé.
         BotaoAcao btn_Voltar = new BotaoAcao("← Voltar", COR_VOLTAR, COR_VOLTAR_CLARA, COR_VOLTAR_ESCURA);
         btn_Voltar.setPreferredSize(new Dimension(LARGURA_BOTAO, ALTURA_BOTAO));
-        btn_Voltar.addActionListener(e -> navegar(new V_PaginaInicial(controller)));
+        btn_Voltar.addActionListener(e -> {
+            Window w = SwingUtilities.getWindowAncestor(this);
+            if (w instanceof V_Main) ((V_Main) w).usarCachePaginaInicial();
+        });
 
         JPanel rodape = new JPanel(new BorderLayout(8, 0));
         rodape.setOpaque(false);

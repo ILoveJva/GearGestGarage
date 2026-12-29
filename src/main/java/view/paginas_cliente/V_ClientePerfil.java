@@ -13,6 +13,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
 import java.util.List;
+import view.design.JFileChooserPadrao;
 
 /**
  * Perfil do cliente (protótipo do Figma adaptado para desktop): à esquerda o avatar
@@ -166,9 +167,9 @@ public class V_ClientePerfil extends JPanel {
     }
 
     private void trocarFoto() {
-        JFileChooser chooser = new JFileChooser();
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Imagens (jpg, png, gif, bmp)", "jpg", "jpeg", "png", "gif", "bmp"));
+        JFileChooserPadrao chooser = new JFileChooserPadrao("Imagens (jpg, png, gif, bmp)",
+            "jpg", "jpeg", "png", "gif", "bmp");
+        chooser.setDialogTitle("Selecionar foto de perfil");
         int resultado = chooser.showOpenDialog(this);
         if (resultado != JFileChooser.APPROVE_OPTION) return;
 

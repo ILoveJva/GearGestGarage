@@ -2,6 +2,7 @@ package view.paginas;
 
 import br.com.oficina.atendimento.dto.ServicoResponseDTO;
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.OrdemDeServico;
 import model.Veiculo;
 import view.V_Main;
@@ -23,7 +24,7 @@ import java.util.stream.Collectors;
 /**
  * Tela de Visualização de Serviços refatorada utilizando o componente ComboBox padronizado do sistema.
  */
-public class V_VisualizarServicos extends JPanel {
+public class V_VisualizarServicos extends JPanel implements PaginaCacheavel {
 
     private static final Color COR_FUNDO_PAGINA = Color.decode("#FAFBFC");
     private static final Color COR_LABEL = Color.decode("#57626F");
@@ -43,6 +44,11 @@ public class V_VisualizarServicos extends JPanel {
 
     private static final String[] STATUS_LABELS = {"Todos os status", "Aberta", "Em Andamento", "Concluída"};
     private static final String[] STATUS_CODES  = {null, "ABERTA", "EM_ANDAMENTO", "CONCLUIDA"};
+
+    /** Recarrega os dados ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        carregar();
+    }
 
     public V_VisualizarServicos(OficinaController controller) {
         this.controller = controller;

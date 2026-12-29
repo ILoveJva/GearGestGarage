@@ -29,17 +29,21 @@ public final class RtfUtil {
 
     private RtfUtil() {}
 
-    /** Abre "Salvar como" e grava o .rtf gerado por {@code gerador} no arquivo escolhido. */
+    /** Abre o explorador de arquivos (escolha de pasta/nome) e grava o .rtf gerado por {@code gerador}. */
     static void salvar(Component pai, String nomeSugerido, Supplier<String> gerador) {
-        // Explorador de arquivos estilizado Windows 11
+        // Design recuperado dos chats: janela própria de escolha de pasta no download,
+        // estilo Windows 11, unificada para todos os exportadores RTF.
         JFileChooserPadrao chooser = JFileChooserPadrao.criarExportadorRTF(nomeSugerido);
 
         int resultado = chooser.showSaveDialog(pai);
         if (resultado != JFileChooser.APPROVE_OPTION) return;
 
         File destino = chooser.getSelectedFile();
-        if (!destino.getName().toLowerCase().endsWith(".rtf"))
-            destino = new File(destino.getParentFile(), destino.getName() + ".rtf");
+        if (!destino.getName().toLowerCase().endsWith(".rtf")) {
+            File paiDestino = destino.getParentFile();
+            destino = new File(paiDestino != null ? paiDestino : chooser.getCurrentDirectory(),
+                destino.getName() + ".rtf");
+        }
 
         try {
             String conteudo = gerador.get();

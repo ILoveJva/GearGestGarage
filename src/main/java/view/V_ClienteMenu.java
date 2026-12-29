@@ -3,6 +3,7 @@ package view;
 import br.com.oficina.atendimento.dto.ServicoResponseDTO;
 import controller.OficinaController;
 import model.Cliente;
+import view.design.PaginaCacheavel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,7 +16,7 @@ import java.util.Locale;
  * saudação personalizada, grade de atalhos em tiles cinza e a agenda do cliente
  * com as datas de cada processo (orçamentos, OS, etapas e revisões estimadas).
  */
-public class V_ClienteMenu extends JPanel {
+public class V_ClienteMenu extends JPanel implements PaginaCacheavel {
 
     private static final Locale PT_BR = new Locale("pt", "BR");
 
@@ -23,7 +24,18 @@ public class V_ClienteMenu extends JPanel {
 
     public V_ClienteMenu(OficinaController controller) {
         this.controller = controller;
+        montar();
+    }
 
+    /** Reconstrói a saudação, os atalhos e a agenda ao reexibir a página do cache. */
+    @Override public void atualizarDados() {
+        removeAll();
+        montar();
+        revalidate();
+        repaint();
+    }
+
+    private void montar() {
         setLayout(new BorderLayout());
         setBackground(EstiloCliente.FUNDO);
 

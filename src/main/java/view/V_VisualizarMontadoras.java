@@ -1,6 +1,7 @@
 package view;
 
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.Montadora;
 import view.design.ScrollBar;
 import view.paginas.V_PaginaInicial;
@@ -15,7 +16,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 
-public class V_VisualizarMontadoras extends JPanel {
+public class V_VisualizarMontadoras extends JPanel implements PaginaCacheavel {
 
     // =========================================================================
     // PALETA E MEDIDAS — mexa só aqui para alterar tudo de uma vez
@@ -59,6 +60,14 @@ public class V_VisualizarMontadoras extends JPanel {
 
     private final OficinaController controller;
     private DefaultTableModel mdl;
+
+    /** Reconstrói o conteúdo ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        removeAll();
+        construir();
+        revalidate();
+        repaint();
+    }
 
     public V_VisualizarMontadoras(OficinaController controller) {
         this.controller = controller;
@@ -128,7 +137,7 @@ public class V_VisualizarMontadoras extends JPanel {
         btn_Voltar.setPreferredSize(new Dimension(LARGURA_BOTAO, ALTURA_BOTAO));
         btn_Voltar.addActionListener(e -> {
             Window w = SwingUtilities.getWindowAncestor(this);
-            if (w instanceof V_Main) ((V_Main) w).atualizarConteudo(new V_PaginaInicial(controller));
+            if (w instanceof V_Main) ((V_Main) w).usarCachePaginaInicial();
         });
 
         JPanel rodape = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 4));

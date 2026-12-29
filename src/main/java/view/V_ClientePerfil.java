@@ -11,13 +11,14 @@ import java.awt.event.MouseEvent;
 import java.io.File;
 import java.util.List;
 import view.design.JFileChooserPadrao;
+import view.design.PaginaCacheavel;
 
 /**
  * Perfil do cliente (protótipo do Figma adaptado para desktop): à esquerda o avatar
  * circular, o nome com o lápis de edição e os tiles "Editar informações" / "Editar
  * Veículos"; à direita a grade "Seus veículos" com foto e nome de cada carro.
  */
-public class V_ClientePerfil extends JPanel {
+public class V_ClientePerfil extends JPanel implements PaginaCacheavel {
 
     private static final int TAM_AVATAR = 200;
 
@@ -27,7 +28,18 @@ public class V_ClientePerfil extends JPanel {
 
     public V_ClientePerfil(OficinaController controller) {
         this.controller = controller;
+        montar();
+    }
 
+    /** Reconstrói avatar, dados e veículos ao reexibir a página do cache. */
+    @Override public void atualizarDados() {
+        removeAll();
+        montar();
+        revalidate();
+        repaint();
+    }
+
+    private void montar() {
         setLayout(new BorderLayout());
         setBackground(EstiloCliente.FUNDO);
 

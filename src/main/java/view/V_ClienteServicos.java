@@ -5,6 +5,7 @@ import br.com.oficina.atendimento.dto.ServicoResponseDTO;
 import br.com.oficina.usuario.FuncionarioEntity;
 import controller.OficinaController;
 import model.Oficina;
+import view.design.PaginaCacheavel;
 import model.Veiculo;
 
 import javax.swing.*;
@@ -18,7 +19,7 @@ import java.util.List;
  * finalizado), serviço, veículo e oficina. Expandido mostra as etapas com ✓, a descrição
  * do trabalho (e quem a escreveu), o status e — nos finalizados — "Exportar relatório".
  */
-public class V_ClienteServicos extends JPanel {
+public class V_ClienteServicos extends JPanel implements PaginaCacheavel {
 
     private final OficinaController controller;
     private final Map<Long, Veiculo> veiculos = new HashMap<>();
@@ -34,6 +35,26 @@ public class V_ClienteServicos extends JPanel {
     public V_ClienteServicos(OficinaController controller, boolean finalizados) {
         this.controller = controller;
         this.finalizados = finalizados;
+        montar();
+    }
+
+    /** Reconstrói a lista de serviços ao reexibir esta variante do cache. */
+    @Override public void atualizarDados() {
+        removeAll();
+        montar();
+        revalidate();
+        repaint();
+    }
+
+    /** Separa no cache "Em andamento" de "Finalizados". */
+    @Override public Object chaveCache() {
+        return getClass().getName() + "|" + finalizados;
+    }
+
+    private void montar() {
+        veiculos.clear();
+        oficinas.clear();
+        funcionarios.clear();
         for (Veiculo v : controller.listarMeusVeiculos()) veiculos.put(v.getIdVeiculo(), v);
         for (Oficina o : controller.listarTodas()) oficinas.put(o.getIdOficina(), o.getNome());
         try {

@@ -2,6 +2,7 @@ package view;
 
 import controller.OficinaController;
 import model.Veiculo;
+import view.design.PaginaCacheavel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,9 +13,24 @@ import java.util.List;
  * branca e o nome do carro. No desktop a grade tem 4 colunas e um último cartão
  * "Adicionar veículo". Clicar abre "Informações do Veículo".
  */
-public class V_ClienteVeiculos extends JPanel {
+public class V_ClienteVeiculos extends JPanel implements PaginaCacheavel {
+
+    private final OficinaController controller;
 
     public V_ClienteVeiculos(OficinaController controller) {
+        this.controller = controller;
+        montar();
+    }
+
+    /** Reconstrói a grade de veículos ao reexibir a página do cache. */
+    @Override public void atualizarDados() {
+        removeAll();
+        montar();
+        revalidate();
+        repaint();
+    }
+
+    private void montar() {
         setLayout(new BorderLayout());
         setBackground(EstiloCliente.FUNDO);
 

@@ -1,6 +1,7 @@
 package view;
 
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.OrdemDeServico;
 import view.design.ScrollBar;
 
@@ -13,7 +14,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class V_VisualizarOSFiltrado extends JPanel {
+public class V_VisualizarOSFiltrado extends JPanel implements PaginaCacheavel {
 
     private final OficinaController controller;
     private final OrdemDeServico.Status filtroInicial;
@@ -30,6 +31,16 @@ public class V_VisualizarOSFiltrado extends JPanel {
         {null, OrdemDeServico.Status.ABERTA, OrdemDeServico.Status.EM_ANDAMENTO, OrdemDeServico.Status.CONCLUIDA};
 
     /** @param filtroInicial null = todas; pré-seleciona o combo ao abrir via card de estatística */
+    /** Recarrega as ordens de serviço ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        carregar();
+    }
+
+    /** Distingue no cache cada filtro inicial de status. */
+    @Override public Object chaveCache() {
+        return getClass().getName() + "|" + filtroInicial;
+    }
+
     public V_VisualizarOSFiltrado(OficinaController controller, OrdemDeServico.Status filtroInicial) {
         this.controller    = controller;
         this.filtroInicial = filtroInicial;

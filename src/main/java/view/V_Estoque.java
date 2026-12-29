@@ -4,6 +4,7 @@ import br.com.oficina.estoque.CatalogoPecaEntity;
 import br.com.oficina.estoque.MovimentacaoEstoqueEntity;
 import br.com.oficina.estoque.PecaEntity;
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import view.design.ScrollBar;
 import view.design.Tabela;
 import view.paginas.*;
@@ -27,7 +28,7 @@ import java.util.Set;
  * Página do Estoque refatorada utilizando a nova classe Tabela
  * separando os 3 tipos visuais nas respectivas seções.
  */
-public class V_Estoque extends JPanel {
+public class V_Estoque extends JPanel implements PaginaCacheavel {
 
     private static final Color COR_FUNDO_PAGINA = Color.decode("#F5F5F5");
     private static final Color COR_CARD_TOPO    = Color.decode("#EFF1F4");
@@ -62,6 +63,14 @@ public class V_Estoque extends JPanel {
     private final Set<Long> catalogosExpandidos = new HashSet<>();
     private final List<LinhaEstoque> linhasEstoque = new ArrayList<>();
     private Tabela tabelaEstoque;
+
+    /** Reconstrói o conteúdo ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        removeAll();
+        construir();
+        revalidate();
+        repaint();
+    }
 
     public V_Estoque(OficinaController controller) {
         this.controller = controller;
@@ -121,7 +130,10 @@ public class V_Estoque extends JPanel {
 
         BotaoAcao btn_Voltar = new BotaoAcao("← Voltar", COR_VOLTAR, COR_VOLTAR_CLARA, COR_VOLTAR_ESCURA);
         btn_Voltar.setPreferredSize(new Dimension(120, 38));
-        btn_Voltar.addActionListener(e -> navegar(new V_PaginaInicial(controller)));
+        btn_Voltar.addActionListener(e -> {
+            Window w = SwingUtilities.getWindowAncestor(this);
+            if (w instanceof V_Main) ((V_Main) w).usarCachePaginaInicial();
+        });
         JPanel pnl_Voltar = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         pnl_Voltar.setOpaque(false);
         pnl_Voltar.setAlignmentX(Component.LEFT_ALIGNMENT);

@@ -1,6 +1,7 @@
 package view.paginas_oficina;
 
 import controller.OficinaController;
+import model.Oficina;
 import view.Botoes;
 import view.PainelCalendario;
 import view.ScrollBarPadrao;
@@ -126,10 +127,15 @@ public class V_PaginaInicial extends JPanel {
     }
 
     private void preencherDadosDinamicos() {
-        if (controller != null) {
-            lbl_NomeGaragem.setText(controller.getOficina().getNome());
-            lbl_CnpjGaragem.setText("CNPJ: " + controller.getOficina().getCnpj());
-            lbl_Especialidade.setText("Especialidade: " + controller.getOficina().getDescricao());
+        atualizarDadosDaOficina(controller != null ? controller.getOficina() : null);
+    }
+
+    /** Atualiza nome, CNPJ e especialidade no painel (usado pelo cache do V_Main). */
+    public void atualizarDadosDaOficina(Oficina oficina) {
+        if (oficina != null) {
+            lbl_NomeGaragem.setText(oficina.getNome());
+            lbl_CnpjGaragem.setText("CNPJ: " + oficina.getCnpj());
+            lbl_Especialidade.setText("Especialidade: " + oficina.getDescricao());
         } else {
             lbl_NomeGaragem.setText("Oficina Desconectada");
         }

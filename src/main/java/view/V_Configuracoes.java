@@ -1,6 +1,7 @@
 package view;
 
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import br.com.oficina.usuario.FuncionarioEntity;
 import view.design.ScrollBar;
 
@@ -17,7 +18,7 @@ import java.net.URL;
  * reais, ícone por seção e scrollbar animada), já que as duas telas são do
  * mesmo nível hierárquico (Início ⇄ Configurações).
  */
-public class V_Configuracoes extends JPanel {
+public class V_Configuracoes extends JPanel implements PaginaCacheavel {
 
     private static final Color COR_CARTAO             = new Color(255, 253, 248, 235);
     private static final Color COR_CARTAO_OPACA        = new Color(255, 253, 248);
@@ -26,6 +27,11 @@ public class V_Configuracoes extends JPanel {
     private final OficinaController controller;
     private JTable tbl_Funcionarios;
     private DefaultTableModel mdl_Funcionarios;
+
+    /** Recarrega os dados ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        carregarFuncionarios();
+    }
 
     public V_Configuracoes(OficinaController controller) {
         this.controller = controller;

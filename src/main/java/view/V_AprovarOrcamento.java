@@ -1,6 +1,7 @@
 package view;
 
 import controller.OficinaController;
+import view.design.PaginaCacheavel;
 import model.Orcamento;
 import view.design.ScrollBar;
 
@@ -19,12 +20,17 @@ import java.util.List;
  * Lista de orçamentos com aprovação/reprovação e geração de O.S.
  * a partir de um orçamento aprovado.
  */
-public class V_AprovarOrcamento extends JPanel {
+public class V_AprovarOrcamento extends JPanel implements PaginaCacheavel {
 
     private final OficinaController controller;
     private JTable tabela;
     private DefaultTableModel modelo;
     private List<Orcamento> orcamentos;
+
+    /** Recarrega os dados ao reexibir esta página a partir do cache. */
+    @Override public void atualizarDados() {
+        carregar();
+    }
 
     public V_AprovarOrcamento(OficinaController controller) {
         this.controller = controller;

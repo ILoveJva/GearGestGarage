@@ -6,6 +6,7 @@ import br.com.oficina.usuario.FuncionarioEntity;
 import controller.OficinaController;
 import view.design.BotaoExportar;
 import view.design.GerenciadorDeIcones;
+import view.design.JFileChooserPadrao;
 import view.design.ScrollBar;
 import view.paginas_oficina.V_VisualizarServicos;
 import view.DialogoAlerta;
@@ -801,11 +802,8 @@ public class V_OrdemServico extends JPanel {
     }
 
     private void adicionarMidia() {
-        JFileChooser fc = new JFileChooser();
+        JFileChooserPadrao fc = JFileChooserPadrao.criarSelecionadorMidia();
         fc.setDialogTitle("Selecionar foto ou vídeo");
-        fc.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-                "Fotos e vídeos (jpg, png, gif, mp4, mov, avi, mkv, webm)",
-                "jpg", "jpeg", "png", "gif", "bmp", "mp4", "mov", "avi", "mkv", "webm", "wmv"));
         if (fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
         File arquivo = fc.getSelectedFile();
 

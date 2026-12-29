@@ -2,6 +2,7 @@ package view;
 
 import controller.OficinaController;
 import model.Modelo;
+import view.design.PaginaCacheavel;
 import model.Montadora;
 
 import javax.swing.*;
@@ -20,10 +21,10 @@ import java.util.List;
  * Os combos são encadeados: cada escolha filtra a próxima com base nos modelos
  * cadastrados (o ano faz parte do modelo no banco).
  */
-public class V_ClienteCadastrarVeiculo extends JPanel {
+public class V_ClienteCadastrarVeiculo extends JPanel implements PaginaCacheavel {
 
     private final OficinaController controller;
-    private final List<Montadora> montadoras;
+    private List<Montadora> montadoras;
 
     private JComboBox<String> cbbTipo;
     private JComboBox<Montadora> cbbMarca;
@@ -33,6 +34,18 @@ public class V_ClienteCadastrarVeiculo extends JPanel {
 
     public V_ClienteCadastrarVeiculo(OficinaController controller) {
         this.controller = controller;
+        montar();
+    }
+
+    /** Reconstrói o formulário e recarrega montadoras/modelos ao reexibir do cache. */
+    @Override public void atualizarDados() {
+        removeAll();
+        montar();
+        revalidate();
+        repaint();
+    }
+
+    private void montar() {
         this.montadoras = controller.montadorasComModelos();
 
         setLayout(new BorderLayout());

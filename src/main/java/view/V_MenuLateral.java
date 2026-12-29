@@ -84,8 +84,16 @@ public class V_MenuLateral extends JPanel {
      * Vincula as ações de clique dos botões para alternar as telas no V_Main.
      */
     private void vincularAcoesNavegacao() {
-        // Retorna para a home do sistema passando o controlador para não perder os dados salvos
-        btn_PaginaInicial.addActionListener(e -> navegarPara(new V_PaginaInicial(this.controller)));
+        // Retorna para a home usando a instância pré-carregada em cache (árvore de navegação):
+        // reaproveita o dashboard e apenas atualiza os dados da oficina.
+        btn_PaginaInicial.addActionListener(e -> {
+            Window window = SwingUtilities.getWindowAncestor(this);
+            if (window instanceof V_Main) {
+                ((V_Main) window).usarCachePaginaInicial();
+            } else {
+                navegarPara(new V_PaginaInicial(this.controller));
+            }
+        });
 
         btn_Configuracoes.addActionListener(e -> {
             navegarPara(new V_Configuracoes(this.controller));

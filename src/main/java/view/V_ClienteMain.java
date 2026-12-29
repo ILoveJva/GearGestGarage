@@ -2,6 +2,7 @@ package view;
 
 import controller.OficinaController;
 import model.Cliente;
+import view.design.CachePaginas;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,6 +23,7 @@ public class V_ClienteMain extends JFrame {
     private static final int TAM_AVATAR = 48;
 
     private final OficinaController controller;
+    private final CachePaginas cachePaginas = new CachePaginas();
     private JPanel pnl_ConteudoDinamico;
     private JLabel lbl_OlaNome;
     private JLabel lbl_Avatar;
@@ -46,6 +48,21 @@ public class V_ClienteMain extends JFrame {
         add(pnl_Main);
 
         atualizarConteudo(new V_ClienteMenu(this.controller));
+        precarregarPaginasAlcancaveis();
+    }
+
+    /** Pré-carrega progressivamente as páginas alcançáveis pelo Portal do Cliente. */
+    private void precarregarPaginasAlcancaveis() {
+        cachePaginas.agendar(V_ClienteMenu.class, () -> new V_ClienteMenu(controller));
+        cachePaginas.agendar(V_ClientePerfil.class, () -> new V_ClientePerfil(controller));
+        cachePaginas.agendar(V_ClienteBuscarOficinas.class, () -> new V_ClienteBuscarOficinas(controller));
+        cachePaginas.agendar(V_ClienteCadastrarVeiculo.class, () -> new V_ClienteCadastrarVeiculo(controller));
+        cachePaginas.agendar(V_ClienteOrcamentos.class, () -> new V_ClienteOrcamentos(controller));
+        cachePaginas.agendar(V_ClienteVeiculos.class, () -> new V_ClienteVeiculos(controller));
+        String chaveServicos = V_ClienteServicos.class.getName() + "|";
+        cachePaginas.agendar(chaveServicos + false, () -> new V_ClienteServicos(controller, false));
+        cachePaginas.agendar(chaveServicos + true, () -> new V_ClienteServicos(controller, true));
+        cachePaginas.iniciar();
     }
 
     private JPanel construirBarraSuperior() {
@@ -139,8 +156,9 @@ public class V_ClienteMain extends JFrame {
     }
 
     public void atualizarConteudo(JPanel pnl_NovaPagina) {
+        JPanel pagina = cachePaginas.resolver(pnl_NovaPagina);
         pnl_ConteudoDinamico.removeAll();
-        pnl_ConteudoDinamico.add(pnl_NovaPagina, BorderLayout.CENTER);
+        pnl_ConteudoDinamico.add(pagina, BorderLayout.CENTER);
         pnl_ConteudoDinamico.revalidate();
         pnl_ConteudoDinamico.repaint();
     }
