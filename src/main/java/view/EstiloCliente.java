@@ -16,26 +16,26 @@ import java.net.URL;
  * fundo branco, tiles cinza-claro arredondados com ícone preto, logo em texto no topo
  * e avatar circular do usuário.
  */
-final class EstiloCliente {
+public final class EstiloCliente {
 
     private EstiloCliente() {}
 
-    static final Color FUNDO        = Color.WHITE;
-    static final Color TILE         = Color.decode("#DCDCDC");
-    static final Color TILE_HOVER   = Color.decode("#CFCFCF");
-    static final Color TEXTO        = Color.decode("#1A1A1A");
-    static final Color TEXTO_SUAVE  = Color.decode("#6B6B6B");
-    static final Color LINHA        = Color.decode("#1A1A1A");
-    static final Color ACENTO       = Color.decode("#FF9900");
+    public static final Color FUNDO        = Color.WHITE;
+    public static final Color TILE         = Color.decode("#DCDCDC");
+    public static final Color TILE_HOVER   = Color.decode("#CFCFCF");
+    public static final Color TEXTO        = Color.decode("#1A1A1A");
+    public static final Color TEXTO_SUAVE  = Color.decode("#6B6B6B");
+    public static final Color LINHA        = Color.decode("#1A1A1A");
+    public static final Color ACENTO       = Color.decode("#FF9900");
 
-    static final String FONTE = "Segoe UI";
+    public static final String FONTE = "Segoe UI";
 
-    static Font fonte(int estilo, int tamanho) { return new Font(FONTE, estilo, tamanho); }
+    public static Font fonte(int estilo, int tamanho) { return new Font(FONTE, estilo, tamanho); }
 
     // ------------------------------------------------------------------ imagens
 
     /** Carrega um recurso do classpath redimensionado mantendo a proporção (cabe em larg x alt). */
-    static ImageIcon recurso(String caminho, int larg, int alt) {
+    public static ImageIcon recurso(String caminho, int larg, int alt) {
         URL url = EstiloCliente.class.getResource(caminho);
         if (url == null) return null;
         ImageIcon orig = new ImageIcon(url);
@@ -47,7 +47,7 @@ final class EstiloCliente {
     }
 
     /** Logo "Gear Gest GARAGE" (só o texto, como no cabeçalho do protótipo). */
-    static JLabel logo(int altura) {
+    public static JLabel logo(int altura) {
         JLabel lbl = new JLabel();
         ImageIcon ic = recurso("/assets/images/logo_texto.png", altura * 3, altura);
         if (ic != null) {
@@ -63,7 +63,7 @@ final class EstiloCliente {
      * Imagem quadrada recortada em círculo. Se não houver foto, desenha as iniciais do nome
      * sobre um círculo laranja (cor de destaque do sistema).
      */
-    static ImageIcon avatar(String caminhoFoto, String nome, int diametro) {
+    public static ImageIcon avatar(String caminhoFoto, String nome, int diametro) {
         BufferedImage out = new BufferedImage(diametro, diametro, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = out.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -108,7 +108,7 @@ final class EstiloCliente {
         }
     }
 
-    static String iniciais(String nome) {
+    public static String iniciais(String nome) {
         if (nome == null || nome.isBlank()) return "?";
         String[] p = nome.trim().split("\\s+");
         String s = p[0].substring(0, 1);
@@ -116,13 +116,13 @@ final class EstiloCliente {
         return s.toUpperCase();
     }
 
-    static String primeiroNome(String nome) {
+    public static String primeiroNome(String nome) {
         if (nome == null || nome.isBlank()) return "";
         return nome.trim().split("\\s+")[0];
     }
 
     /** "Bom dia" / "Boa tarde" / "Boa noite" conforme o horário local. */
-    static String saudacaoDoHorario() {
+    public static String saudacaoDoHorario() {
         int h = java.time.LocalTime.now().getHour();
         if (h >= 5 && h < 12) return "Bom dia";
         if (h >= 12 && h < 18) return "Boa tarde";
@@ -132,11 +132,11 @@ final class EstiloCliente {
     // ------------------------------------------------------------------ componentes
 
     /** Painel com fundo arredondado pintado manualmente (o resto fica transparente). */
-    static class PainelArredondado extends JPanel {
+    public static class PainelArredondado extends JPanel {
         private final int raio;
         private Color cor;
 
-        PainelArredondado(LayoutManager layout, int raio, Color cor) {
+        public PainelArredondado(LayoutManager layout, int raio, Color cor) {
             super(layout);
             this.raio = raio;
             this.cor = cor;
@@ -160,7 +160,7 @@ final class EstiloCliente {
      * Tile do protótipo: quadrado cinza arredondado, ícone grande ao centro, rótulo abaixo
      * e um ícone pequeno opcional no canto superior direito (ex.: "+" ou lupa).
      */
-    static JComponent tile(String rotulo, String icone, Icon iconeCanto, Runnable acao) {
+    public static JComponent tile(String rotulo, String icone, Icon iconeCanto, Runnable acao) {
         PainelArredondado p = new PainelArredondado(new BorderLayout(), 12, TILE);
         p.setBorder(BorderFactory.createEmptyBorder(10, 12, 14, 12));
         p.setPreferredSize(new Dimension(170, 150));
@@ -199,7 +199,7 @@ final class EstiloCliente {
     }
 
     /** Título de seção centralizado, como "Seus veículos" no protótipo. */
-    static JLabel tituloSecao(String texto) {
+    public static JLabel tituloSecao(String texto) {
         JLabel l = new JLabel(texto, SwingConstants.CENTER);
         l.setFont(fonte(Font.PLAIN, 22));
         l.setForeground(TEXTO);
@@ -207,7 +207,7 @@ final class EstiloCliente {
     }
 
     /** Linha divisória fina preta usada entre as seções do protótipo. */
-    static JComponent divisor() {
+    public static JComponent divisor() {
         JSeparator s = new JSeparator();
         s.setForeground(LINHA);
         s.setBackground(LINHA);
@@ -216,7 +216,7 @@ final class EstiloCliente {
     }
 
     /** "+" fino do canto do tile "Adicionar novo Veículo". */
-    static Icon iconeMais(int tam) {
+    public static Icon iconeMais(int tam) {
         return new Icon() {
             @Override public int getIconWidth() { return tam; }
             @Override public int getIconHeight() { return tam; }
@@ -234,13 +234,13 @@ final class EstiloCliente {
     }
 
     /** Lupa pequena do canto do tile "Consultar Veículos". */
-    static Icon iconeLupa(int tam) {
+    public static Icon iconeLupa(int tam) {
         ImageIcon ic = recurso("/assets/icons/pesquisar.png", tam, tam);
         return ic != null ? ic : iconeMais(tam);
     }
 
     /** Ícone de lápis desenhado em vetor (o protótipo usa um lápis preto ao lado do nome). */
-    static Icon iconeLapis(int tam) {
+    public static Icon iconeLapis(int tam) {
         return new Icon() {
             @Override public int getIconWidth() { return tam; }
             @Override public int getIconHeight() { return tam; }
@@ -262,7 +262,7 @@ final class EstiloCliente {
     }
 
     /** Scroll vertical sem borda, fundo branco e rolagem suave. */
-    static JScrollPane rolagem(JComponent conteudo) {
+    public static JScrollPane rolagem(JComponent conteudo) {
         JScrollPane sc = new JScrollPane(conteudo,
                 JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         sc.setBorder(null);
@@ -274,20 +274,20 @@ final class EstiloCliente {
 
     // ------------------------------------------------------------------ telas internas (Figma)
 
-    static final Color CORPO_CARTAO = Color.decode("#BDBDBD"); // área expandida dos cartões
-    static final Color CAIXA_CLARA  = Color.decode("#DCDCDC"); // caixas dentro da área expandida
-    static final Color VERDE        = Color.decode("#22C55E");
-    static final Color AMARELO      = Color.decode("#F2E600");
-    static final Color VERMELHO     = Color.decode("#E11D1D");
+    public static final Color CORPO_CARTAO = Color.decode("#BDBDBD"); // área expandida dos cartões
+    public static final Color CAIXA_CLARA  = Color.decode("#DCDCDC"); // caixas dentro da área expandida
+    public static final Color VERDE        = Color.decode("#22C55E");
+    public static final Color AMARELO      = Color.decode("#F2E600");
+    public static final Color VERMELHO     = Color.decode("#E11D1D");
 
     /** Largura máxima do conteúdo: em telas largas o miolo fica centralizado, como numa página web. */
-    static final int LARGURA_CONTEUDO = 1040;
+    public static final int LARGURA_CONTEUDO = 1040;
 
     /**
      * Cabeçalho das telas internas: título centralizado (como no protótipo) e, à esquerda,
      * o link "← Voltar" — no desktop não há o botão "voltar" do celular.
      */
-    static JComponent cabecalhoPagina(String titulo, Runnable voltar) {
+    public static JComponent cabecalhoPagina(String titulo, Runnable voltar) {
         JPanel p = new JPanel(new BorderLayout());
         p.setOpaque(false);
         JLabel t = new JLabel(titulo, SwingConstants.CENTER);
@@ -318,7 +318,7 @@ final class EstiloCliente {
      * Página padrão das telas internas: cabeçalho + conteúdo centralizado com largura máxima,
      * tudo dentro de uma rolagem vertical.
      */
-    static JPanel pagina(String titulo, Runnable voltar, JComponent conteudo) {
+    public static JPanel pagina(String titulo, Runnable voltar, JComponent conteudo) {
         JPanel coluna = new JPanel(new BorderLayout(0, 22));
         coluna.setOpaque(false);
         coluna.add(cabecalhoPagina(titulo, voltar), BorderLayout.NORTH);
@@ -376,7 +376,7 @@ final class EstiloCliente {
     }
 
     /** Rótulo centralizado acima de um campo ("Tipo do veículo", "Marca"...). */
-    static JLabel rotuloCampo(String texto) {
+    public static JLabel rotuloCampo(String texto) {
         JLabel l = new JLabel(texto, SwingConstants.CENTER);
         l.setFont(fonte(Font.PLAIN, 19));
         l.setForeground(TEXTO);
@@ -384,7 +384,7 @@ final class EstiloCliente {
     }
 
     /** Borda arredondada "invisível": só dá cantos ao fundo pintado pelo componente. */
-    static final class BordaPilula extends javax.swing.border.AbstractBorder {
+    public static final class BordaPilula extends javax.swing.border.AbstractBorder {
         private final int raio;
         BordaPilula(int raio) { this.raio = raio; }
         @Override public Insets getBorderInsets(Component c) { return new Insets(4, 12, 4, 12); }
@@ -405,7 +405,7 @@ final class EstiloCliente {
     }
 
     /** Campo de texto cinza arredondado do protótipo. */
-    static JTextField campoTexto() {
+    public static JTextField campoTexto() {
         JTextField t = new JTextField();
         t.setFont(fonte(Font.PLAIN, 15));
         t.setBackground(TILE);
@@ -417,7 +417,7 @@ final class EstiloCliente {
     }
 
     /** JComboBox cinza arredondado, texto centralizado e seta "⌄" à direita, como no protótipo. */
-    static <T> JComboBox<T> combo(java.util.function.Function<T, String> texto) {
+    public static <T> JComboBox<T> combo(java.util.function.Function<T, String> texto) {
         JComboBox<T> c = new JComboBox<>();
         c.setFont(fonte(Font.PLAIN, 15));
         c.setBackground(TILE);
@@ -456,7 +456,7 @@ final class EstiloCliente {
     }
 
     /** Valor somente leitura em "pílula" cinza (tela Informações do Veículo). */
-    static JComponent pilula(String valor) {
+    public static JComponent pilula(String valor) {
         PainelArredondado p = new PainelArredondado(new BorderLayout(), 10, TILE);
         p.setBorder(BorderFactory.createEmptyBorder(7, 12, 7, 12));
         JLabel l = new JLabel(valor == null || valor.isBlank() ? "—" : valor, SwingConstants.CENTER);
@@ -467,7 +467,7 @@ final class EstiloCliente {
     }
 
     /** Botão arredondado de cor sólida (Aprovar/Reprovar, Solicitar Revisão, Exportar...). */
-    static JButton botao(String texto, Color fundo, Color textoCor, int tamFonte) {
+    public static JButton botao(String texto, Color fundo, Color textoCor, int tamFonte) {
         JButton b = new JButton(texto) {
             @Override protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
@@ -493,14 +493,14 @@ final class EstiloCliente {
         return b;
     }
 
-    static Color misturar(Color a, Color b, double t) {
+    public static Color misturar(Color a, Color b, double t) {
         return new Color((int) (a.getRed() * (1 - t) + b.getRed() * t),
                 (int) (a.getGreen() * (1 - t) + b.getGreen() * t),
                 (int) (a.getBlue() * (1 - t) + b.getBlue() * t));
     }
 
     /** Bolinha de status dos cartões (cheia, ou só contorno para "finalizado"). */
-    static Icon bolinha(Color cor, boolean vazada) {
+    public static Icon bolinha(Color cor, boolean vazada) {
         return new Icon() {
             @Override public int getIconWidth() { return 14; }
             @Override public int getIconHeight() { return 14; }
@@ -521,7 +521,7 @@ final class EstiloCliente {
     }
 
     /** Chevron (⌄ / ⌃) desenhado em vetor. */
-    static Icon chevron(boolean paraCima) {
+    public static Icon chevron(boolean paraCima) {
         return new Icon() {
             @Override public int getIconWidth() { return 18; }
             @Override public int getIconHeight() { return 18; }
@@ -541,12 +541,12 @@ final class EstiloCliente {
      * Cartão sanfona das telas Orçamentos e Serviços: cabeçalho cinza (bolinha de status,
      * título, veículo, "Por: oficina" e chevron) e, ao clicar, a área expandida mais escura.
      */
-    static class CartaoExpansivel extends JPanel {
+    public static class CartaoExpansivel extends JPanel {
         private final JComponent corpo;
         private final JLabel seta;
         private boolean aberto;
 
-        CartaoExpansivel(Icon status, String titulo, String subtitulo, String oficina,
+        public CartaoExpansivel(Icon status, String titulo, String subtitulo, String oficina,
                          JComponent corpo, boolean abertoInicial) {
             super(new BorderLayout());
             this.corpo = corpo;
@@ -601,7 +601,7 @@ final class EstiloCliente {
             setAberto(abertoInicial);
         }
 
-        void setAberto(boolean a) {
+        public void setAberto(boolean a) {
             aberto = a;
             corpo.setVisible(a);
             seta.setIcon(chevron(a));
@@ -631,7 +631,7 @@ final class EstiloCliente {
     }
 
     /** "Ford Fiesta 2004" — marca, modelo e ano do veículo. */
-    static String nomeVeiculo(model.Veiculo v) {
+    public static String nomeVeiculo(model.Veiculo v) {
         if (v == null) return "—";
         StringBuilder sb = new StringBuilder();
         if (v.getModelo() != null) {
@@ -646,7 +646,7 @@ final class EstiloCliente {
     private static String valorOuPlaca(model.Veiculo v) { return v.getPlaca() == null ? "—" : v.getPlaca(); }
 
     /** Cartão de veículo do protótipo ("Seus veículos"): moldura branca com a foto e o nome abaixo. */
-    static JComponent cartaoVeiculo(model.Veiculo v, Runnable aoClicar) {
+    public static JComponent cartaoVeiculo(model.Veiculo v, Runnable aoClicar) {
         PainelArredondado card = new PainelArredondado(new BorderLayout(0, 10), 12, TILE);
         card.setBorder(BorderFactory.createEmptyBorder(14, 14, 14, 14));
         card.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -672,7 +672,7 @@ final class EstiloCliente {
     }
 
     /** Hover (escurece o cinza) + clique num PainelArredondado e em seus filhos. */
-    static void hoverClique(PainelArredondado card, Runnable aoClicar, Component... filhos) {
+    public static void hoverClique(PainelArredondado card, Runnable aoClicar, Component... filhos) {
         MouseAdapter ma = new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) { aoClicar.run(); }
             @Override public void mouseEntered(MouseEvent e) { card.setCor(TILE_HOVER); }
@@ -685,11 +685,11 @@ final class EstiloCliente {
         for (Component c : filhos) c.addMouseListener(ma);
     }
 
-    static String escapar(String s) {
+    public static String escapar(String s) {
         return s == null ? "" : s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
-    static String dataBR(String iso) {
+    public static String dataBR(String iso) {
         if (iso == null || iso.isBlank()) return "—";
         try {
             return java.time.LocalDate.parse(iso.trim()).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
@@ -698,12 +698,12 @@ final class EstiloCliente {
         }
     }
 
-    static String reais(double v) {
+    public static String reais(double v) {
         return String.format(new java.util.Locale("pt", "BR"), "R$ %,.2f", v);
     }
 
     /** Navega dentro da janela do Portal do Cliente. */
-    static void navegar(Component origem, JPanel pagina) {
+    public static void navegar(Component origem, JPanel pagina) {
         Window w = SwingUtilities.getWindowAncestor(origem);
         if (w instanceof V_ClienteMain) ((V_ClienteMain) w).atualizarConteudo(pagina);
     }

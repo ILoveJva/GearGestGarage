@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /** Utilitário compartilhado pelos diálogos padronizados (DialogoConfirmacao, DialogoAlerta). */
-final class PainelUtil {
+public final class PainelUtil {
 
     private PainelUtil() {}
 

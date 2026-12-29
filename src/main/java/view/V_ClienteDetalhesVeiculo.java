@@ -10,6 +10,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 import java.io.File;
+import view.design.JFileChooserPadrao;
 
 /**
  * "Informações do Veículo" (protótipo do Figma) em duas colunas: à esquerda a foto em
@@ -201,9 +202,8 @@ public class V_ClienteDetalhesVeiculo extends JPanel {
     }
 
     private void trocarFoto() {
-        JFileChooser chooser = new JFileChooser();
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Imagens (jpg, png, gif, bmp)", "jpg", "jpeg", "png", "gif", "bmp"));
+        JFileChooserPadrao chooser = JFileChooserPadrao.criarSelecionadorMidia();
+        chooser.setDialogTitle("Selecionar foto do veículo");
         if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
 
         File arquivo = chooser.getSelectedFile();

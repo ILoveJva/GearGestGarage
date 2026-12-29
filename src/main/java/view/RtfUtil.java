@@ -1,6 +1,7 @@
 package view;
 
 import br.com.oficina.estoque.PecaEntity;
+import view.design.JFileChooserPadrao;
 
 import javax.swing.*;
 import java.awt.Component;
@@ -18,7 +19,7 @@ import java.util.function.Supplier;
  * Página A4 com margens ABNT (3 cm esquerda/topo, 2 cm direita/base), Times New
  * Roman 12 (1 cm ≈ 566,93 twips).
  */
-final class RtfUtil {
+public final class RtfUtil {
 
     static final String PREAMBULO =
         "{\\rtf1\\ansi\\ansicpg1252\\deff0\\uc1{\\fonttbl{\\f0 Times New Roman;}}"
@@ -30,9 +31,8 @@ final class RtfUtil {
 
     /** Abre "Salvar como" e grava o .rtf gerado por {@code gerador} no arquivo escolhido. */
     static void salvar(Component pai, String nomeSugerido, Supplier<String> gerador) {
-        JFileChooser chooser = new JFileChooser();
-        chooser.setSelectedFile(new File(nomeSugerido));
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Documento RTF (Word)", "rtf"));
+        // Explorador de arquivos estilizado Windows 11
+        JFileChooserPadrao chooser = JFileChooserPadrao.criarExportadorRTF(nomeSugerido);
 
         int resultado = chooser.showSaveDialog(pai);
         if (resultado != JFileChooser.APPROVE_OPTION) return;
@@ -82,10 +82,10 @@ final class RtfUtil {
     }
 
     /** Uma peça já agrupada (mesma peça+nome técnico+fabricante) com a quantidade necessária. */
-    record PecaAgrupada(String nome, String nomeTecnico, String fabricante, int quantidade, double valorUnit) {}
+    public record PecaAgrupada(String nome, String nomeTecnico, String fabricante, int quantidade, double valorUnit) {}
 
     /** Agrupa a lista bruta de {@code listarPecasOrcamentoComValor} (uma linha por unidade) por peça. */
-    static List<PecaAgrupada> agruparPecas(List<Object[]> pecasBrutas) {
+    public static List<PecaAgrupada> agruparPecas(List<Object[]> pecasBrutas) {
         Map<String, PecaAgrupada> porChave = new LinkedHashMap<>();
         for (Object[] triple : pecasBrutas) {
             PecaEntity p = (PecaEntity) triple[0];

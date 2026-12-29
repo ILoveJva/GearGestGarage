@@ -14,18 +14,18 @@ import java.util.List;
  * só tratamos a etapa 2 como observação de saída quando a OS também tem a etapa 0
  * (ou seja, foi registrada pelo fluxo do sistema).
  */
-final class ServicoCliente {
+public final class ServicoCliente {
 
     private ServicoCliente() {}
 
-    record Etapas(ServicoResponseDTO.ItemView descricao,
+    public record Etapas(ServicoResponseDTO.ItemView descricao,
                   List<ServicoResponseDTO.ItemView> checklist,
                   ServicoResponseDTO.ItemView observacaoSaida,
                   String conclusao) {
-        long concluidas() { return checklist.stream().filter(i -> etapaConcluida(i.status())).count(); }
+        public long concluidas() { return checklist.stream().filter(i -> etapaConcluida(i.status())).count(); }
     }
 
-    static Etapas separar(ServicoResponseDTO s) {
+    public static Etapas separar(ServicoResponseDTO s) {
         List<ServicoResponseDTO.ItemView> itens = s.itens() == null ? List.of() : s.itens();
         ServicoResponseDTO.ItemView desc = itens.stream().filter(i -> i.etapa() == 0).findFirst().orElse(null);
         ServicoResponseDTO.ItemView obs = desc == null ? null
@@ -46,15 +46,15 @@ final class ServicoCliente {
     }
 
     /** Etapas são gravadas como CONCLUIDO pelo sistema, mas há dados antigos com CONCLUIDA. */
-    static boolean etapaConcluida(String status) {
+    public static boolean etapaConcluida(String status) {
         return "CONCLUIDO".equalsIgnoreCase(status) || "CONCLUIDA".equalsIgnoreCase(status);
     }
 
-    static boolean finalizado(String status) {
+    public static boolean finalizado(String status) {
         return "CONCLUIDA".equalsIgnoreCase(status) || "CANCELADA".equalsIgnoreCase(status);
     }
 
-    static String traduzirStatus(String status) {
+    public static String traduzirStatus(String status) {
         if (status == null) return "—";
         return switch (status.toUpperCase()) {
             case "ABERTA" -> "Aguardando início";

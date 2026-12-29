@@ -33,7 +33,7 @@ public final class ExportadorEstoque {
     private ExportadorEstoque() {}
 
     /** Mesma regra da coluna "Situação" da tela de Estoque. */
-    static String situacao(int qtd) {
+    public static String situacao(int qtd) {
         if (qtd <= 0) return "Sem estoque";
         if (qtd <= 2) return "Baixo";
         return "OK";

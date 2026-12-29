@@ -60,7 +60,7 @@ public class V_ClienteOrcamentos extends JPanel {
                         titulo(o) + ":", EstiloCliente.nomeVeiculo(veiculos.get(o.getIdVeiculo()))
                             + " · " + o.getPlacaVeiculo(),
                         valor(o.getNomeOficina()), construirCorpo(o), abrir) {
-                    @Override void setAberto(boolean a) {
+                    @Override public void setAberto(boolean a) {
                         super.setAberto(a);
                         if (a) abertos.add(o.getIdOrcamento()); else abertos.remove(o.getIdOrcamento());
                     }
